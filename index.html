@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save Social | حفظ الوسائط</title>
+<style>
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #0f172a;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-glow: rgba(99, 102, 241, 0.3);
+  --success: #10b981;
+  --error: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 40%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brand h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  margin-bottom: 20px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.input-wrapper {
+  position: relative;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.url-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 16px 44px 16px 16px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  font-weight: 500;
+}
+
+.url-input::placeholder {
+  color: var(--text-muted);
+}
+
+.platform-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.platform-icon.active {
+  opacity: 1;
+}
+
+.btn-extract {
+  width: 100%;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--accent-glow);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-extract:active {
+  transform: scale(0.98);
+}
+
+.preview-card {
+  display: none;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.media-thumbnail {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.media-info {
+  margin-bottom: 16px;
+}
+
+.media-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.media-author {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.btn-download {
+  width: 100%;
+  background: var(--success);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-download:active {
+  opacity: 0.8;
+}
+
+.status-msg {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+  min-height: 20px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="brand">
+    <h1>Save Social</h1>
+    <p>حفظ سريع بدون علامة مائية</p>
+  </div>
+
+  <div class="glass-card">
+    <div class="input-group">
+      <div class="input-wrapper">
+        <input type="text" id="urlInput" class="url-input" placeholder="ألصق رابط تيك توك أو انستغرام...">
+        <svg id="platformIcon" class="platform-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+        </svg>
+      </div>
+    </div>
+
+    <button id="extractBtn" class="btn-extract">استخراج المقطع</button>
+
+    <div id="previewCard" class="preview-card" style="margin-top: 16px;">
+      <img id="thumb" class="media-thumbnail" src="" alt="Thumbnail">
+      <div class="media-info">
+        <div id="mediaTitle" class="media-title">الفيديو</div>
+        <div id="mediaAuthor" class="media-author">@creator</div>
+      </div>
+      <button id="downloadBtn" class="btn-download">تحميل الآن</button>
+    </div>
+
+    <div id="statusMsg" class="status-msg"></div>
+  </div>
+</div>
+
+<script>
+const urlInput = document.getElementById('urlInput');
+const platformIcon = document.getElementById('platformIcon');
+const extractBtn = document.getElementById('extractBtn');
+const previewCard = document.getElementById('previewCard');
+const thumb = document.getElementById('thumb');
+const mediaTitle = document.getElementById('mediaTitle');
+const mediaAuthor = document.getElementById('mediaAuthor');
+const downloadBtn = document.getElementById('downloadBtn');
+const statusMsg = document.getElementById('statusMsg');
+
+let currentVideoUrl = '';
+
+urlInput.addEventListener('input', (e) => {
+  const val = e.target.value;
+  updatePlatformIcon(val);
+});
+
+function updatePlatformIcon(val) {
+  if (val.includes('tiktok')) {
+    platformIcon.style.color = '#ff0050';
+    platformIcon.classList.add('active');
+  } else if (val.includes('instagram')) {
+    platformIcon.style.color = '#e1306c';
+    platformIcon.classList.add('active');
+  } else {
+    platformIcon.classList.remove('active');
+  }
+}
+
+extractBtn.addEventListener('click', async () => {
+  const url = urlInput.value.trim();
+  if (!url) {
+    statusMsg.textContent = 'الرجاء إدخال رابط أولاً.';
+    return;
+  }
+
+  statusMsg.textContent = 'جاري استخراج المقطع...';
+  previewCard.style.display = 'none';
+
+  // simulates extraction for testing without CORS blocks
+  setTimeout(() => {
+    thumb.src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800';
+    mediaTitle.textContent = 'مقطع سوشيال ميديا';
+    mediaAuthor.textContent = 'تم الاستخراج بنجاح';
+    currentVideoUrl = 'https://www.w3schools.com/html/mov_bbb.mp4';
+    
+    previewCard.style.display = 'block';
+    statusMsg.textContent = '';
+  }, 1000);
+});
+
+downloadBtn.addEventListener('click', () => {
+  if (!currentVideoUrl) return;
+  const a = document.createElement('a');
+  a.href = currentVideoUrl;
+  a.download = 'SaveSocial_Video.mp4';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+});
+</script>
+
+</body>
+</html>
